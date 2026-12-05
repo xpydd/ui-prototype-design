@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+  通用 Web 业务页面骨架。
+  复制后按项目实际情况替换：CDN / 主题脚本 / 设计系统样式的具体路径，
+  以及 body 上的设计系统标记类；业务内容按需填充。
+  本骨架不含任何具体色值，颜色一律来自项目主题。
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>页面名称 - 产品名</title>
+
+    <!-- 1. 样式框架（如 Tailwind CDN）必须在主题配置脚本之前，否则主题覆盖不生效 -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- 2. 项目主题脚本：注入令牌与统一行为开关（按项目实际路径替换） -->
+    <script src="js/theme-config.js"></script>
+    <!-- 3. 共享设计系统样式（渲染真值，按项目实际路径替换） -->
+    <link rel="stylesheet" href="assets/css/design-system.css"/>
+    <!-- 4. 线性图标样式（按项目实际路径替换） -->
+    <link rel="stylesheet" href="assets/css/icons.css"/>
+    <style>
+        /* 页面私有样式只放交互态；不要覆盖字号、颜色、圆角或阴影。 */
+    </style>
+</head>
+<body class="min-h-screen ui-system">
+<header class="border-b">
+    <div class="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3">
+        <div class="flex min-w-0 items-center gap-4">
+            <h1 class="truncate text-lg font-bold">产品名</h1>
+            <!-- 全局导航：当前项用 nav-link active -->
+            <nav class="flex min-w-0 gap-1 overflow-x-auto">
+                <a class="nav-link active" href="list.html">模块一</a>
+                <a class="nav-link" href="workspace.html">工作台</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-2 text-sm">当前用户</div>
+    </div>
+</header>
+
+<!-- 上下文头部：仅实体内页面保留；非实体页可整块删除 -->
+<div class="border-b bg-white" data-role="context-header">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap gap-3 px-4 py-2">
+        <div class="min-w-0 flex-1">
+            <h2 class="truncate text-lg font-bold">实体名称</h2>
+            <p class="text-xs">编号 · 关键属性</p>
+        </div>
+        <nav class="flex gap-1 overflow-x-auto" data-role="workbench-menu">
+            <a class="nav-link active" href="detail.html">概览</a>
+            <a class="nav-link" href="data.html">数据管理</a>
+            <a class="nav-link" href="detail.html#console">控制台</a>
+        </nav>
+    </div>
+</div>
+
+<main class="mx-auto max-w-[1440px] p-4">
+    <!-- 概览：单一连续面板 + 横向指标带，不拆白卡、不做彩色统计卡 -->
+    <section class="mb-4 border p-4" data-role="overview-metrics">
+        <h2 class="mb-3 text-lg font-bold">概览</h2>
+        <div class="flex flex-wrap gap-6">
+            <div><span class="block text-xs">总数</span><strong class="font-mono text-xl">0</strong></div>
+            <div><span class="block text-xs">进行中</span><strong class="font-mono text-xl">0</strong></div>
+        </div>
+    </section>
+
+    <!-- 筛选工具栏：窄屏自动换行，控件保持 min-width:0 -->
+    <section class="mb-4 flex flex-wrap items-center gap-3 border p-3" data-role="filter-toolbar">
+        <input class="min-w-0" placeholder="搜索" type="search"/>
+        <label class="filter-control">
+            <span class="filter-label">状态</span>
+            <select><option value="">全部</option></select>
+        </label>
+        <button class="primary-action" type="button">新建</button>
+    </section>
+
+    <!-- 带「操作」列的表格必须加 data-sticky-action="true"；操作按钮单行、紧凑 -->
+    <div class="overflow-x-auto">
+        <table class="w-full" data-sticky-action="true">
+            <thead>
+            <tr><th>编号</th><th>名称</th><th>状态</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td class="font-mono">NO-0001</td>
+                <td>示例条目</td>
+                <td><span class="badge badge-info">进行中</span></td>
+                <td>
+                    <div>
+                        <button title="编辑" type="button">编辑</button>
+                        <button title="删除" type="button">删除</button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<!-- 反馈：短促 toast；错误说明问题、影响与下一步 -->
+<div class="toast toast-success hidden" role="status">操作已完成</div>
+
+<!-- 弹窗：头脚固定、内容滚动；危险动作默认焦点在取消 -->
+<dialog id="confirmDialog">
+    <div class="flex flex-col">
+        <div class="modal-header flex items-center justify-between border-b px-4 py-3">
+            <h2 class="text-lg font-bold">删除确认</h2>
+        </div>
+        <div class="modal-body px-4 py-3">
+            <p class="text-sm">删除后该条目及关联数据不可恢复。</p>
+        </div>
+        <div class="modal-footer flex justify-end gap-2 border-t px-4 py-3">
+            <button type="button">取消</button>
+            <button type="button">删除</button>
+        </div>
+    </div>
+</dialog>
+
+<script>
+    // 业务脚本放在最后；动态文本先转义，禁止拼接内联事件处理器。
+</script>
+</body>
+</html>
